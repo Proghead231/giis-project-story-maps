@@ -27,7 +27,7 @@
   /* colours */
   --accent:      #2780e3;   /* card edge, stats numbers, links */
   --page-bg:     #ffffff;   /* background behind the cards */
-  --card-bg:     #ffffff;
+  --card-bg:     #ffffffde;
   --text:        #1f2421;
   --heading:     #111111;
 
@@ -127,8 +127,35 @@
 
 /* page background (cards stand out against it) */
 .cr-section.sidebar-left {
+  position: relative;
+  isolation: isolate;                       /* keeps the bg layers behind the cards */
   background-color: var(--page-bg);
+  --section-bg-default: url("images/side-background1.jpg");   /* image used for data-bg="default" and at load */
 }
+
+/* container that clips the fixed layers to this section */
+.bg-stack {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+/* one background layer; two of these crossfade */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)),
+    var(--bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.bg-layer.on { opacity: 1; }
 
 /* the right-hand column holding the sticky panels stays transparent */
 .cr-section.sidebar-left .sticky-col {
@@ -343,7 +370,8 @@
 }
 
 /* images keep their own proportions and are scaled down to fit */
-[id^="cr-photo"] img {
+[id^="cr-photo"] img,
+[id^="cr-photo"] video {
   display: block;
   width: auto !important;
   height: auto !important;
@@ -524,6 +552,55 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* ==========================================================================
+   11. STORY FOOTER
+   ========================================================================== */
+
+.story-footer {
+  padding: 1rem 1rem 1rem;     /* extra bottom room so the corner logo doesn't cover text */
+  background-color: #0a4ca1;
+  color: rgb(232.95, 238.89, 246.54);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.story-footer > * {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.story-footer p { margin-bottom: 1rem; }
+
+.credits-title {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem 2rem;
+  margin-top: 1.25rem;
+}
+
+.credit p { margin: 0; }
+
+.credit-item {
+  display: block;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.credit-source {
+  display: block;
+  color: #aab3a8;
 }
 
 /* ==========================================================================

@@ -3,7 +3,7 @@ title: "Rangelands in Change"
 subtitle: "Vegetation trends, pastoral livelihoods and pathways for management​ in Nepal"
 date: "2026-11-17"
 categories: [Rangelands]
-image: images/cover.png
+image: images/cover.jpg
 format:
   closeread-html:
     remove-header-space: true
@@ -14,6 +14,12 @@ format:
       narrative-border-radius: "8px"
       narrative-font-size: "1.15rem"
     css: styles.css
+resources:
+  - images/side-background*.jpg
+  - images/rmsap_flipPages.mp4
+  - images/eduTrain.jpg
+  - images/invasion.jpeg
+  - images/invasion2.jpg
 ---
     
 :::{.cr-section .hero-section layout="overlay-center"}
@@ -29,7 +35,6 @@ format:
 :::
 
 ::: {.cr-section layout="sidebar-left" .rangeland-nepal}
-
 :::{#cr-services .services}
 ::: {.svc-group .svc-material}
 [Material]{.svc-title}
@@ -44,7 +49,7 @@ format:
 [Habitats]{.chip} [Water regulation]{.chip} [Pollination]{.chip} [Sequestration]{.chip} [Soil formation]{.chip}
 :::
 :::
-
+ 
 :::{#cr-photo-placeholder}
 ![Optional image caption](images/placeholder_image.svg)
 :::
@@ -55,6 +60,28 @@ format:
  
 :::{#cr-photo-dryingLake}
 ![Lake drying](images/drying_lake.png)
+:::
+
+:::{#cr-photo-landslidesChart}
+![Count of landslide incidents](images/landslides_chart.png)
+:::
+
+:::{#cr-photo-rmsap}
+<a href="https://www.researchgate.net/publication/404203535_Rangeland_Management_Strategy_and_Action_Plan_of_Karnali_Province_Nepal" target="_blank" rel="noopener">
+  <video src="images/rmsap_flipPages.mp4" autoplay loop muted playsinline></video>
+</a>
+:::
+
+:::{#cr-photo-invasion}
+![Invasion (Replace with original)](images/invasion2.jpg)
+:::
+
+:::{#cr-blank}
+&nbsp;
+:::
+
+:::{#cr-photo-eduTrain}
+![](images/eduTrain.jpg)
 :::
  
 :::{#cr-map}
@@ -73,46 +100,76 @@ maps.make_map()
 #| warning: false
 import importlib
 import scripts.charts as charts
-
-importlib.reload(maps)
+ 
+importlib.reload(charts)
 charts.plot_lc_stats()
 ```
 :::
  
-Rangelands span diverse ecosystems, including grasslands, savannas, shrublands, and alpine pastures shaped by fluctuating rainfall, temperature swings, and broader climate variability alongside soil conditions and grazing management. They cover roughly 13% of Earth's terrestrial surface, totaling 15,000,000 km² out of land area.<br><br><a href="https://doi.org/10.1080/01431161.2012.748992" target="_blank" rel="noopener noreferrer" style="color:#222222; text-decoration:underline; font-weight:700; font-size:12px;">Source: Gong et al. (2012)</a> @cr-global_lc_chart
+[Rangelands span diverse ecosystems, including grasslands, savannas, shrublands, and alpine pastures shaped by fluctuating rainfall, temperature swings, and broader climate variability alongside soil conditions and grazing management. They cover roughly 13% of Earth's terrestrial surface, totaling 15,000,000 km² out of land area.]{data-bg="images/side-background1.jpg"}<br><br><a href="https://doi.org/10.1080/01431161.2012.748992" target="_blank" rel="noopener noreferrer" style="color:#222222; text-decoration:underline; font-weight:700; font-size:12px;">Source: Gong et al. (2012)</a> @cr-global_lc_chart
 
-Rangelands provide a wide range of ecosystem services including forage, water, carbon storage, biodiversity habitat, and cultural value. @cr-services
+[Rangelands provide a wide range of ecosystem services including forage, water, carbon storage, biodiversity habitat, and cultural value.]{data-bg="images/side-background8.jpg"} @cr-services
  
 ![Yarsagumba (top left), Wool (top right), Churpi (bottom left), Woman milking a Yak (bottom right)](images/rangeland_services3.png) 
 
 [Distribution]{.cr-title}
 [Nepal's rangelands span the high-altitude Trans-Himalayan belt down to the mid-hills, covering critical ecological and pastoral gradients.]{.map-step data-view="nat"} @cr-map Nationally, they support extensive livestock production and wildlife corridors. <span class="rangeland-stats"><strong>2.1 M ha</strong>Total rangeland area<br><br><strong>14%</strong>of Nepal<br><br></span>
 
+[Drivers of Change]{.cr-title}
+[Content.]{data-bg="images/side-background4.jpg"} @cr-photo-placeholder
+
 [Climate Change]{.cr-title}
-Content. @cr-photo-climateChange
- 
-Content. @cr-photo-dryingLake
-  
+Mountains are warming faster. @cr-photo-climateChange
+
+Our field observations also confirm long-term droughts, drying up water sources in rangelands. @cr-photo-dryingLake
+
+[Land Use Change and Landslides]{.cr-title}
+Infrastructure development, particularly haphazard road and dam construction, is driving more landslides and gully formation.@cr-photo-landslidesChart
+
+[Shrubification and Invasive Species]{.cr-title}
+[Content.]{data-bg="images/invasion.jpeg"}  @cr-blank
+
 [The Karnali Province]{.cr-title}
-[Karnali Province, the largest province in Nepal, is home to diverse rangeland ecosystems.]{.map-step data-view="karnali"} These areas are vital for local livelihoods, supporting pastoral communities and serving as habitats for endemic species. @cr-map 
+[Karnali Province, the largest province in Nepal, is home to diverse rangeland ecosystems.]{.map-step data-view="karnali" data-bg="images/side-background7.jpg"} These areas are vital for local livelihoods, supporting pastoral communities and serving as habitats for endemic species. @cr-map 
+
+[Rangeland Management Strategy and Action Plan]{.cr-title}
+GIIS alongside the Ministry of Industry, Tourism, Forests, and Environment, developed a Rangeland Management Strategy and Action Plan (RMSAP). RMSAP aims to promote the sustainable use and management ofrangelands by enhancing productivity,conserving biodiversity, maintainingecosystem integrity, and supporting thelivelihoods of local communities. @cr-photo-rmsap
 
 [Mapping Rangelands]{.cr-title}
 [We used participatory mapping approach to map all the rangelands in Jumla district and 4 municipalities in the Dolpa district.]{.map-step data-view="mapped_rangeland"} @cr-map
 
-[Our Ecological Survey and Restoration Sites Rangelands]{.cr-title}
+[Ecological Survey]{.cr-title}
 [We conducted field surveys across various rangeland sites of Jumla and Dolpa districts in Karnali,]{.map-step data-view="field"} focusing on vegetation composition, soil health, grazing patterns. Furthermore we did couple of rangeland restoration projects. @cr-map
 
-
 [Restoration Work]{.cr-title}
-[We did restoration ...]{.map-step data-view="restoration"} Some Photos/plots. @cr-map
- 
+[We did restoration ...]{.map-step data-view="restoration" data-bg="images/side-background6.jpg"} Some Photos/plots. @cr-map
+
 [Thulo Guthichaur]{.cr-title}
 [Content...]{.map-step data-view="thuloguthi"}. @cr-map
 
 [Patrasi]{.cr-title}
 [Content...]{.map-step data-view="patrasi"}. @cr-map
 
+[Rangeland Education and Training]{.cr-title}
+Content... @cr-photo-eduTrain
 :::
+
+::::{.story-footer .column-screen}
+Created with ❤️ by the Global Institute for Interdisciplinary Studies (GIIS) · © 2026
+
+[Data and Credits]{.credits-title}
+
+:::{.credits-grid}
+
+:::{.credit}
+[Dataset]{.credit-item}
+[Source]{.credit-source}
+:::
+
+:::
+
+::::
+
 
 ```{=html}
 <script>
@@ -135,7 +192,7 @@ Content. @cr-photo-dryingLake
     document.querySelectorAll(".map-step").forEach(function (el) { io.observe(el); });
   });
 })();
-
+ 
 window.addEventListener("load", function () {
   var el = document.getElementById("cr-services");
   if (!el) return;
@@ -146,7 +203,66 @@ window.addEventListener("load", function () {
   new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class"] });
   sync();
 });
-</script>
 
+window.addEventListener("load", function () {
+  var FADE_MS = 900;
+
+  // build two stacked layers inside every sidebar section
+  document.querySelectorAll(".cr-section.sidebar-left").forEach(function (section) {
+    var stack = document.createElement("div");
+    stack.className = "bg-stack";
+    var a = document.createElement("div"), b = document.createElement("div");
+    a.className = b.className = "bg-layer";
+    stack.appendChild(a); stack.appendChild(b);
+    section.insertBefore(stack, section.firstChild);
+
+    var def = getComputedStyle(section).getPropertyValue("--section-bg-default").trim();
+    a.style.setProperty("--bg-img", def);
+    a.classList.add("on");
+    section._bg = { layers: [a, b], front: 0, current: def, def: def, z: 1 };
+  });
+
+  function setBg(section, src) {
+    var s = section._bg;
+    if (!s) return;
+    var url = src === "default" ? s.def : 'url("' + src + '")';
+    if (url === s.current) return;
+    s.current = url;
+
+    var show = function () {
+      if (s.current !== url) return;               // scrolled on before it loaded
+      var old = s.layers[s.front];
+      var next = s.layers[1 - s.front];
+      next.style.setProperty("--bg-img", url);
+      next.style.zIndex = ++s.z;                    // new image fades in on top
+      next.classList.add("on");
+      s.front = 1 - s.front;
+      setTimeout(function () {                      // drop the old one afterwards
+        if (s.layers[s.front] !== old) old.classList.remove("on");
+      }, FADE_MS + 50);
+    };
+
+    if (src === "default") { show(); return; }
+    var img = new Image();                          // wait for it, so no blank frame
+    img.onload = img.onerror = show;
+    img.src = src;
+  }
+
+  var spans = document.querySelectorAll("[data-bg]");
+  spans.forEach(function (el) {                     // preload (images are small now)
+    if (el.dataset.bg !== "default") { new Image().src = el.dataset.bg; }
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var section = e.target.closest(".cr-section");
+      if (section) setBg(section, e.target.dataset.bg);
+    });
+  }, { rootMargin: "-40% 0px -40% 0px" });
+
+  spans.forEach(function (el) { io.observe(el); });
+});
+</script>
 ``` 
 

@@ -158,7 +158,7 @@ def plot_lc_stats():
             marker=dict(color=single_color, line=dict(width=0)),
             text=[f"{val:.2f}" for val in df["area_m_km2"]],
             textposition="outside",
-            textfont=dict(size=13, family="Be Vietnam Pro, sans-serif", color="#222222"),
+            textfont=dict(size=16, family="Be Vietnam Pro, sans-serif", color="#222222"),
             cliponaxis=False,
             customdata=list(zip(df["area_km2"], df["share_of_sum_pct"], df["pct_label"])),
             hovertemplate=(
@@ -184,7 +184,7 @@ def plot_lc_stats():
         xaxis=dict(
             title=dict(
                 text="Area (Million Km²)",
-                font=dict(size=14, family="Be Vietnam Pro, sans-serif", color="#222222"),
+                font=dict(size=16, family="Be Vietnam Pro, sans-serif", color="#222222"),
             ),
             range=[0, 48],
             showgrid=False,
@@ -193,14 +193,14 @@ def plot_lc_stats():
             linewidth=1.2,
             ticks="outside",
             tickcolor="#444444",
-            tickfont=dict(size=13, family="Be Vietnam Pro, sans-serif", color="#222222"),
+            tickfont=dict(size=16, family="Be Vietnam Pro, sans-serif", color="#222222"),
             zeroline=False,
             fixedrange=True,
         ),
         yaxis=dict(
             title=dict(
                 text="",
-                font=dict(size=14, family="Be Vietnam Pro, sans-serif", color="#222222"),
+                font=dict(size=16, family="Be Vietnam Pro, sans-serif", color="#222222"),
             ),
             showgrid=False,
             showline=True,
@@ -208,12 +208,12 @@ def plot_lc_stats():
             linewidth=1.2,
             ticks="",
             # tickcolor="#444444",
-            tickfont=dict(size=13, family="Be Vietnam Pro, sans-serif", color="#222222"),
+            tickfont=dict(size=16, family="Be Vietnam Pro, sans-serif", color="#222222"),
             fixedrange=True,
         ),
-        font=dict(family="Be Vietnam Pro, sans-serif", size=13, color="#222222"),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Be Vietnam Pro, sans-serif", size=16, color="#222222"),
+        paper_bgcolor="rgba(255, 255, 255, 0.45)",
+        plot_bgcolor="rgba(255, 255, 255, 0.45)",
         margin=dict(l=15, r=25, t=48, b=45),
         height=380,
     )
