@@ -136,6 +136,43 @@ ul.task-list li input[type="checkbox"] {
 
 
 </qgis></main> <!-- /main -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+
+    <div class="sf-about">
+      <img id="sf-logo" class="sf-logo" alt="GIIS logo">
+      <p class="sf-tagline">An independent, not-for-profit research institution based in Kathmandu.</p>
+      <p class="sf-reg">Gov. Nep. Reg. # 205397/075/076</p>
+      <p class="sf-connect">Connect with us</p>
+      <div class="sf-social">
+        <a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.linkedin.com/company/YOUR-PAGE" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+
+    <div class="sf-contact">
+      <p class="sf-heading">Contact</p>
+      <ul>
+        <li>P. Box 3084, Kathmandu, Nepal</li>
+        <li><a href="mailto:info@thegiis.org">info@thegiis.org</a></li>
+        <li><a href="tel:+97714880927">Phone +977-1-4880927</a></li>
+        <li><a href="tel:+9779840728150">Cell: 9840728150</a></li>
+        <li><a href="skype:thegiis?chat">Skype: thegiis</a></li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // find the site root from a known Quarto file, so the logo path works on every page depth
+  (function () {
+    var s = document.querySelector('script[src*="site_libs/quarto-html/quarto.js"]');
+    if (!s) return;
+    var base = s.getAttribute("src").replace("site_libs/quarto-html/quarto.js", "");
+    document.getElementById("sf-logo").src = base + "images/giis_logo_white_text.png";
+  })();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

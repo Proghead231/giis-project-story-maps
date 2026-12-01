@@ -887,25 +887,62 @@ TIF res:   (0.013998463458106099, 0.013999541484917733)</code></pre>
 <span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="51ac6a06" class="cell" data-execution_count="6">
+<div id="51ac6a06" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Image.MAX_IMAGE_PIXELS <span class="op">=</span> <span class="va">None</span>          <span class="co"># allow very large source images</span></span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> Path(<span class="st">"images"</span>).glob(<span class="st">"invasion2.jpg"</span>):</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> Path(<span class="st">"images"</span>).glob(<span class="st">"invasion3.jpg"</span>):</span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    im <span class="op">=</span> Image.<span class="bu">open</span>(p).convert(<span class="st">"RGB"</span>)</span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    im.thumbnail((<span class="dv">1920</span>, <span class="dv">1920</span>))         <span class="co"># longest side 1920 px, keeps proportions</span></span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    im.save(p, <span class="st">"JPEG"</span>, quality<span class="op">=</span><span class="dv">75</span>, optimize<span class="op">=</span><span class="va">True</span>, progressive<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(p.name, <span class="bu">round</span>(p.stat().st_size <span class="op">/</span> <span class="dv">1024</span>), <span class="st">"KB"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>invasion2.jpg 554 KB</code></pre>
+<pre><code>invasion3.jpg 414 KB</code></pre>
 </div>
 </div>
 
 
 
 </main> <!-- /main -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+
+    <div class="sf-about">
+      <img id="sf-logo" class="sf-logo" alt="GIIS logo">
+      <p class="sf-tagline">An independent, not-for-profit research institution based in Kathmandu.</p>
+      <p class="sf-reg">Gov. Nep. Reg. # 205397/075/076</p>
+      <p class="sf-connect">Connect with us</p>
+      <div class="sf-social">
+        <a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.linkedin.com/company/YOUR-PAGE" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+
+    <div class="sf-contact">
+      <p class="sf-heading">Contact</p>
+      <ul>
+        <li>P. Box 3084, Kathmandu, Nepal</li>
+        <li><a href="mailto:info@thegiis.org">info@thegiis.org</a></li>
+        <li><a href="tel:+97714880927">Phone +977-1-4880927</a></li>
+        <li><a href="tel:+9779840728150">Cell: 9840728150</a></li>
+        <li><a href="skype:thegiis?chat">Skype: thegiis</a></li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // find the site root from a known Quarto file, so the logo path works on every page depth
+  (function () {
+    var s = document.querySelector('script[src*="site_libs/quarto-html/quarto.js"]');
+    if (!s) return;
+    var base = s.getAttribute("src").replace("site_libs/quarto-html/quarto.js", "");
+    document.getElementById("sf-logo").src = base + "images/giis_logo_white_text.png";
+  })();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
