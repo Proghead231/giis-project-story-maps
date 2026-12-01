@@ -72,3 +72,82 @@ body, p, h1, h2, h3, h4, h5, h6, .navbar {
 @media (max-width: 560px) {
   .people-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   SITE FOOTER (all pages except the story map)
+   ========================================================================== */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 3rem 1.5rem 4.5rem;      /* extra bottom room for the corner logo */
+  background-color: #0a4ca1;
+  color: #e8ebe6;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;   /* about on the left, contact on the right */
+  gap: 2.5rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-footer p { margin: 0 0 0.6rem; }
+
+.site-footer a {
+  color: #ffffff;
+  text-decoration: none;
+}
+.site-footer a:hover { text-decoration: underline; }
+
+/* left column */
+.sf-about { max-width: 360px; }
+
+.sf-logo {
+  display: block;
+  height: 70px;
+  width: auto;
+  margin-bottom: 0rem;
+  padding: 2px 2px;
+  background: #ffffff00;              /* backing so a dark logo stays visible; remove if it's light */
+  border-radius: 8px;
+}
+
+.sf-tagline { font-size: 1rem; }
+
+.sf-reg {
+  font-size: 0.8rem;
+  color: #aab3a8;
+}
+
+.sf-connect {
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sf-social { display: flex; gap: 1rem; }
+.sf-social a { font-size: 1.6rem; line-height: 1; }
+
+/* right column */
+.sf-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sf-contact ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sf-contact li { margin-bottom: 0.35rem; }
+
+.site-footer {
+  grid-column: screen-start / screen-end;   /* span the full window inside Quarto's page grid */
+  width: 100%;
+}

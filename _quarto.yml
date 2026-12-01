@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - images/giis_logo_white_text.png
+    - images/giis_logo_only.png
 
 website:
   title: "Global Institute for Interdisciplinary Studies"
@@ -18,3 +21,4 @@ format:
     theme: cosmo
     css: styles.css
     toc: true
+    include-after-body: _footer.html

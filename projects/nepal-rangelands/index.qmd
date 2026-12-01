@@ -18,8 +18,7 @@ resources:
   - images/side-background*.jpg
   - images/rmsap_flipPages.mp4
   - images/eduTrain.jpg
-  - images/invasion.jpeg
-  - images/invasion2.jpg
+  - images/invasion3.jpg
 ---
     
 :::{.cr-section .hero-section layout="overlay-center"}
@@ -73,7 +72,7 @@ resources:
 :::
 
 :::{#cr-photo-invasion}
-![Invasion (Replace with original)](images/invasion2.jpg)
+![Invasion (Replace with original)](images/invasion3.jpg)
 :::
 
 :::{#cr-blank}
@@ -113,7 +112,7 @@ charts.plot_lc_stats()
 ![Yarsagumba (top left), Wool (top right), Churpi (bottom left), Woman milking a Yak (bottom right)](images/rangeland_services3.png) 
 
 [Distribution]{.cr-title}
-[Nepal's rangelands span the high-altitude Trans-Himalayan belt down to the mid-hills, covering critical ecological and pastoral gradients.]{.map-step data-view="nat"} @cr-map Nationally, they support extensive livestock production and wildlife corridors. <span class="rangeland-stats"><strong>2.1 M ha</strong>Total rangeland area<br><br><strong>14%</strong>of Nepal<br><br></span>
+[Nepal's rangelands span the high-altitude Trans-Himalayan belt down to the mid-hills, covering critical ecological and pastoral gradients.]{.map-step data-view="nat"} @cr-map Nationally, they support extensive livestock production and wildlife corridors. <span class="rangeland-stats"><strong>2.5 M ha</strong>Total rangeland area<br><br><strong>17%</strong>of Nepal<br><br></span>
 
 [Drivers of Change]{.cr-title}
 [Content.]{data-bg="images/side-background4.jpg"} @cr-photo-placeholder
@@ -121,19 +120,27 @@ charts.plot_lc_stats()
 [Climate Change]{.cr-title}
 Mountains are warming faster. @cr-photo-climateChange
 
-Our field observations also confirm long-term droughts, drying up water sources in rangelands. @cr-photo-dryingLake
+[Our field observations also confirm long-term droughts, drying up water sources in rangelands.]{data-bg="images/drying_lake.png"} @cr-blank
+
+[Rangeland Dynamics]{.cr-title}
+<span class="stat-list">
+<span class="stat-group"><span class="stat-nums"><span class="stat-num">80.7%</span></span><span class="stat-text">of the rangelands outside protected areas &amp; above 2,000 m showed no change over 26 years</span></span>
+<span class="stat-group"><span class="stat-nums"><span class="stat-num up">18.6%</span><span class="stat-num down">0.7%</span></span><span class="stat-text">Remaining areas: greenness increased on 383,281 ha and decreased on 14,702 ha</span></span>
+<span class="stat-group"><span class="stat-nums"><span class="stat-num up">30.5%</span><span class="stat-num down">2.3%</span></span><span class="stat-text">Climate-driven: greening on 627,184 ha, decline on 47,609 ha</span></span>
+<span class="stat-group"><span class="stat-nums"><span class="stat-num up">4.6%</span><span class="stat-num down">0.3%</span></span><span class="stat-text">Non-climatic factors: greening on 94,656 ha, decline on 6,260 ha</span></span>
+</span> @cr-blank
 
 [Land Use Change and Landslides]{.cr-title}
-Infrastructure development, particularly haphazard road and dam construction, is driving more landslides and gully formation.@cr-photo-landslidesChart
+Infrastructure development, particularly haphazard road and dam construction, is driving more landslides and gully formation. @cr-photo-landslidesChart
 
 [Shrubification and Invasive Species]{.cr-title}
-[Content.]{data-bg="images/invasion.jpeg"}  @cr-blank
+[Content.]{data-bg="images/invasion3.jpg"}  @cr-blank
 
 [The Karnali Province]{.cr-title}
 [Karnali Province, the largest province in Nepal, is home to diverse rangeland ecosystems.]{.map-step data-view="karnali" data-bg="images/side-background7.jpg"} These areas are vital for local livelihoods, supporting pastoral communities and serving as habitats for endemic species. @cr-map 
 
 [Rangeland Management Strategy and Action Plan]{.cr-title}
-GIIS alongside the Ministry of Industry, Tourism, Forests, and Environment, developed a Rangeland Management Strategy and Action Plan (RMSAP). RMSAP aims to promote the sustainable use and management ofrangelands by enhancing productivity,conserving biodiversity, maintainingecosystem integrity, and supporting thelivelihoods of local communities. @cr-photo-rmsap
+GIIS, alongside the Ministry of Industry, Tourism, Forests, and Environment, developed a Rangeland Management Strategy and Action Plan (RMSAP). RMSAP aims to promote the sustainable use and management ofrangelands by enhancing productivity,conserving biodiversity, maintainingecosystem integrity, and supporting thelivelihoods of local communities. @cr-photo-rmsap
 
 [Mapping Rangelands]{.cr-title}
 [We used participatory mapping approach to map all the rangelands in Jumla district and 4 municipalities in the Dolpa district.]{.map-step data-view="mapped_rangeland"} @cr-map
@@ -149,13 +156,13 @@ GIIS alongside the Ministry of Industry, Tourism, Forests, and Environment, deve
 
 [Patrasi]{.cr-title}
 [Content...]{.map-step data-view="patrasi"}. @cr-map
-
+ 
 [Rangeland Education and Training]{.cr-title}
 Content... @cr-photo-eduTrain
 :::
 
 ::::{.story-footer .column-screen}
-Created with ❤️ by the Global Institute for Interdisciplinary Studies (GIIS) · © 2026
+Created with ❤️ by the Global Institute for Interdisciplinary Studies (GIIS) · © 2026 
 
 [Data and Credits]{.credits-title}
 
@@ -167,7 +174,6 @@ Created with ❤️ by the Global Institute for Interdisciplinary Studies (GIIS)
 :::
 
 :::
-
 ::::
 
 

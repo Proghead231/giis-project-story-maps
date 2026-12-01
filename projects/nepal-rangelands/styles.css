@@ -387,6 +387,8 @@
   font-size: 0.8rem;
   line-height: 1.25;
   text-align: center;
+  background-color: #767474a1;
+  color: #ffffff;
 }
 
 
@@ -499,59 +501,62 @@
   }
 }
 
-
 /* ==========================================================================
-   9. LEGACY / UNUSED
-      Nothing in the current .qmd uses these. Delete if you don't plan to.
+   9. stat rows: big number + short text
    ========================================================================== */
-
-.cr-section.section-white {
-  position: relative;
+/* ----- stat groups: stacked numbers + one shared text ----- */
+.stat-list {
+  --good: #2e9e4f;
+  --bad:  #d64545;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.9rem;
 }
 
-.section-white .narrative {
-  background-color: rgba(255, 255, 255, 0.848) !important;
-  color: #1f2421 !important;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+.stat-group {
+  display: flex;
+  align-items: center;          /* text centred against the pair of numbers */
+  gap: 1rem;
 }
 
-.section-white .section-title-left {
-  position: absolute;
-  left: 6rem;
-  top: 50%;
-  transform: translateY(-50%);
-  margin: 0;
-  z-index: 2;
-  background: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  border: none !important;
-  color: #ffffff !important;
-  font-size: 3rem !important;
+/* thin divider so each group reads as its own unit */
+.stat-group + .stat-group {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.stat-nums {
+  flex: 0 0 9.5rem;             /* fixed width keeps every text block aligned */
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;                  /* increase and decrease sit close together */
+}
+
+.stat-num {
+  display: block;
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 1.15;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--good);
 }
+.stat-num.down { color: var(--bad); }
 
-.chart-overlay {
-  position: fixed;
-  bottom: 30px;
-  left: 30px;
-  width: 340px;
-  height: 220px;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  z-index: 500;
-  pointer-events: auto;
+.stat-num.up::before,
+.stat-num.down::before {
+  font-size: 0.5em;
+  margin-right: 0.35em;
+  vertical-align: middle;
 }
+.stat-num.up::before   { content: "▲"; }
+.stat-num.down::before { content: "▼"; }
 
-.chart-overlay img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.stat-text {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--text);
 }
 
 /* ==========================================================================
@@ -602,7 +607,14 @@
   display: block;
   color: #aab3a8;
 }
+/* Remove black space at the page end */
+#quarto-document-content {
+  margin-bottom: 0 !important;
+}
 
+#quarto-content.page-rows-contents:has(.story-footer) {
+  grid-template-rows: [content-top] auto [content-bottom] 0 [page-bottom];
+}
 /* ==========================================================================
    10. GIIS Logo Watermak
    ========================================================================== */

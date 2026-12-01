@@ -212,8 +212,8 @@ def plot_lc_stats():
             fixedrange=True,
         ),
         font=dict(family="Be Vietnam Pro, sans-serif", size=16, color="#222222"),
-        paper_bgcolor="rgba(255, 255, 255, 0.45)",
-        plot_bgcolor="rgba(255, 255, 255, 0.45)",
+        paper_bgcolor="rgba(255, 255, 255, 1)",
+        plot_bgcolor="rgba(255, 255, 255, 1)",
         margin=dict(l=15, r=25, t=48, b=45),
         height=380,
     )
