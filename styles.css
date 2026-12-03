@@ -1,153 +1,425 @@
+/* ==========================================================================
+   FONTS AND GLOBAL STYLES
+   ========================================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
-.navbar-logo {
-  max-height: 42px;               /* Adjust height as needed */
-  width: auto;
-}
 
 :root {
-  --bs-body-font-family: 'Be Vietnam Pro', sans-serif;
-  --bs-font-sans-serif: 'Be Vietnam Pro', sans-serif;
+    --bs-body-font-family: 'Be Vietnam Pro', sans-serif;
+    --bs-font-sans-serif: 'Be Vietnam Pro', sans-serif;
 }
 
-body, p, h1, h2, h3, h4, h5, h6, .navbar {
-  font-family: 'Be Vietnam Pro', sans-serif !important;
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar {
+    font-family: 'Be Vietnam Pro', sans-serif !important;
 }
 
-/* People Section */
+.navbar-logo {
+    max-height: 42px;
+    width: auto;
+}
+
+
 /* ==========================================================================
-   PEOPLE GRID (about page)
+   PEOPLE GRID (ABOUT PAGE)
    ========================================================================== */
 
 .people-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);   /* 3 people per row */
-  gap: 2.5rem 2rem;                        /* row gap, column gap */
-  margin: 1.5rem 0 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 2rem;
+    margin: 1.5rem 0 3rem;
 }
 
 .person {
-  text-align: center;
+    text-align: center;
 }
 
 .person p {
-  margin: 0;
+    margin: 0;
 }
 
-/* square, cropped, circular photo: all photos end up the same size */
 .person-photo {
-  display: block;
-  width: 170px;
-  height: 170px;
-  margin: 0 auto 0.9rem;
-  object-fit: cover;
-  object-position: center top;   /* keeps faces in frame when cropping */
-  border-radius: 50%;            /* use 8px for rounded squares instead */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    display: block;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 0.9rem;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 .person-name {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.25;
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
 }
 
 .person-role {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 0.95rem;
-  color: #6c757d;
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    color: #6c757d;
 }
 
 .person-areas {
-  display: block;
-  font-size: 0.95rem;
-  line-height: 1.4;
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
 
-/* fewer columns on smaller screens */
-@media (max-width: 900px) {
-  .people-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-  .people-grid { grid-template-columns: 1fr; }
-}
 
 /* ==========================================================================
-   SITE FOOTER (all pages except the story map)
+   SITE FOOTER
    ========================================================================== */
 
 .site-footer {
-  margin-top: 3rem;
-  padding: 3rem 1.5rem 4.5rem;      /* extra bottom room for the corner logo */
-  background-color: #0a4ca1;
-  color: #e8ebe6;
-  font-size: 0.95rem;
-  line-height: 1.5;
+    grid-column: screen-start / screen-end;
+    width: 100%;
+    margin-top: 0.1rem !important;
+    padding: 3rem 1.5rem 4.5rem;
+    background-color: #0a4ca1;
+    color: #e8ebe6;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Quarto page grid positioning */
+#quarto-content.page-rows-contents > .site-footer {
+    grid-row: content-bottom / page-bottom;
 }
 
 .site-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;   /* about on the left, contact on the right */
-  gap: 2.5rem 4rem;
-  max-width: 1100px;
-  margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-.site-footer p { margin: 0 0 0.6rem; }
+.site-footer p {
+    margin: 0 0 0.6rem;
+}
 
 .site-footer a {
-  color: #ffffff;
-  text-decoration: none;
+    color: #ffffff;
+    text-decoration: none;
 }
-.site-footer a:hover { text-decoration: underline; }
 
-/* left column */
-.sf-about { max-width: 360px; }
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Left column */
+
+.sf-about {
+    max-width: 360px;
+}
 
 .sf-logo {
-  display: block;
-  height: 70px;
-  width: auto;
-  margin-bottom: 0rem;
-  padding: 2px 2px;
-  background: #ffffff00;              /* backing so a dark logo stays visible; remove if it's light */
-  border-radius: 8px;
+    display: block;
+    height: 70px;
+    width: auto;
+    margin-bottom: 0;
+    padding: 2px;
+    background: transparent;
+    border-radius: 8px;
 }
 
-.sf-tagline { font-size: 1rem; }
+.sf-tagline {
+    font-size: 1rem;
+}
 
 .sf-reg {
-  font-size: 0.8rem;
-  color: #aab3a8;
+    font-size: 0.8rem;
+    color: #aab3a8;
 }
 
-.sf-connect {
-  margin-top: 1.25rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
+.site-footer .sf-connect {
+    margin-top: 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
 }
 
-.sf-social { display: flex; gap: 1rem; }
-.sf-social a { font-size: 1.6rem; line-height: 1; }
+.sf-social {
+    display: flex;
+    gap: 1rem;
+}
 
-/* right column */
+.sf-social a {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+/* Right column */
+
 .sf-heading {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
 }
 
 .sf-contact ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
-.sf-contact li { margin-bottom: 0.35rem; }
 
-.site-footer {
-  grid-column: screen-start / screen-end;   /* span the full window inside Quarto's page grid */
-  width: 100%;
+.sf-contact li {
+    margin-bottom: 0.35rem;
+}
+
+
+/* ==========================================================================
+   HOME PAGE SLIDESHOW
+   ========================================================================== */
+
+.slideshow {
+    grid-column: screen-start / screen-end;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 85vh;
+    margin-bottom: 0;
+    overflow: hidden;
+    background: #1f2421;
+}
+
+/* Individual slides */
+
+.slideshow .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.slideshow .slide.active {
+    opacity: 1;
+}
+
+.slideshow .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Image captions */
+
+.slide-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3rem 4rem 3.5rem;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 600;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.65)
+    );
+}
+
+/* Previous and next buttons */
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 4;
+}
+
+.slide-btn:hover {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.slide-prev {
+    left: 1.25rem;
+}
+
+.slide-next {
+    right: 1.25rem;
+}
+
+/* Slideshow indicators */
+
+.slide-dots {
+    position: absolute;
+    bottom: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.6rem;
+    z-index: 4;
+}
+
+.slide-dots .dot {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.slide-dots .dot.active {
+    background: #fff;
+}
+
+
+/* ==========================================================================
+   SLIDESHOW HERO OVERLAY
+   ========================================================================== */
+
+/* Dark gradient over the images */
+
+#hero-slides .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 20, 18, 0.78) 0%,
+        rgba(10, 20, 18, 0.48) 45%,
+        rgba(10, 20, 18, 0.05) 100%
+    );
+}
+
+/* Main hero text */
+
+#hero-slides .hero-content {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: clamp(2rem, 8vw, 9rem);
+    transform: translateY(-50%);
+    max-width: 800px;
+    padding: 1rem;
+    color: #ffffff;
+}
+
+#hero-slides .hero-content h1 {
+    font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+#hero-slides .hero-content p {
+    max-width: 650px;
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.75rem;
+}
+
+/* Explore button */
+
+#hero-slides .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+#hero-slides .hero-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================================================
+   LANDING PAGE SPACING
+   ========================================================================== */
+body.landing-page.nav-fixed {
+    padding-top: 25px !important;
+}
+#hero-slides {
+    margin-bottom: 0 !important;
+}
+/* Keep slideshow and main content flush */
+body.landing-page #hero-slides {
+    margin-bottom: 0;
+}
+
+body.landing-page main.content {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE STYLES
+   ========================================================================== */
+
+/* People grid */
+
+@media (max-width: 900px) {
+    .people-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .people-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Slideshow */
+
+@media (max-width: 700px) {
+    .slideshow {
+        height: 60vh;
+    }
+
+    .slide-caption {
+        padding: 2rem 1.25rem 3rem;
+        font-size: 1.1rem;
+    }
+}
+
+/* Hero content */
+
+@media (max-width: 768px) {
+    #hero-slides .hero-content {
+        left: 1rem;
+        right: 1rem;
+        padding: 0.5rem;
+    }
+
+    #hero-slides .hero-content h1 {
+        font-size: clamp(2.3rem, 9vw, 3.5rem);
+    }
 }

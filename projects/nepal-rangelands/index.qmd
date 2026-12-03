@@ -99,16 +99,16 @@ maps.make_map()
 #| warning: false
 import importlib
 import scripts.charts as charts
- 
+
 importlib.reload(charts)
 charts.plot_lc_stats()
 ```
 :::
- 
+
 [Rangelands span diverse ecosystems, including grasslands, savannas, shrublands, and alpine pastures shaped by fluctuating rainfall, temperature swings, and broader climate variability alongside soil conditions and grazing management. They cover roughly 13% of Earth's terrestrial surface, totaling 15,000,000 km² out of land area.]{data-bg="images/side-background1.jpg"}<br><br><a href="https://doi.org/10.1080/01431161.2012.748992" target="_blank" rel="noopener noreferrer" style="color:#222222; text-decoration:underline; font-weight:700; font-size:12px;">Source: Gong et al. (2012)</a> @cr-global_lc_chart
 
 [Rangelands provide a wide range of ecosystem services including forage, water, carbon storage, biodiversity habitat, and cultural value.]{data-bg="images/side-background8.jpg"} @cr-services
- 
+
 ![Yarsagumba (top left), Wool (top right), Churpi (bottom left), Woman milking a Yak (bottom right)](images/rangeland_services3.png) 
 
 [Distribution]{.cr-title}
@@ -122,13 +122,19 @@ Mountains are warming faster. @cr-photo-climateChange
 
 [Our field observations also confirm long-term droughts, drying up water sources in rangelands.]{data-bg="images/drying_lake.png"} @cr-blank
 
-[Rangeland Dynamics]{.cr-title}
+[Rangeland Dynamics]{.cr-title .map-step data-view="ndviMax"}
 <span class="stat-list">
 <span class="stat-group"><span class="stat-nums"><span class="stat-num">80.7%</span></span><span class="stat-text">of the rangelands outside protected areas &amp; above 2,000 m showed no change over 26 years</span></span>
 <span class="stat-group"><span class="stat-nums"><span class="stat-num up">18.6%</span><span class="stat-num down">0.7%</span></span><span class="stat-text">Remaining areas: greenness increased on 383,281 ha and decreased on 14,702 ha</span></span>
 <span class="stat-group"><span class="stat-nums"><span class="stat-num up">30.5%</span><span class="stat-num down">2.3%</span></span><span class="stat-text">Climate-driven: greening on 627,184 ha, decline on 47,609 ha</span></span>
 <span class="stat-group"><span class="stat-nums"><span class="stat-num up">4.6%</span><span class="stat-num down">0.3%</span></span><span class="stat-text">Non-climatic factors: greening on 94,656 ha, decline on 6,260 ha</span></span>
-</span> @cr-blank
+</span><br><a href="https://doi.org/10.64898/2026.07.09.737421" target="_blank" rel="noopener noreferrer" style="color:#222222; text-decoration:underline; font-weight:700; font-size:12px;">Source: Shrestha & Joshi (2026)</a> @cr-map
+
+[Climate-driven Trend]{.cr-title}
+[Content...]{.map-step data-view="ndviPred"}<br><br><span class="stat-group"><span class="stat-nums"><span class="stat-num up">30.5%</span><span class="stat-num down">2.3%</span></span><span class="stat-text">Climate-driven: greening on 627,184 ha, decline on 47,609 ha</span></span> @cr-map
+
+[Non-climate driven Trend]{.cr-title}
+[Content...]{.map-step data-view="ndviRes"}<br><br><span class="stat-group"><span class="stat-nums"><span class="stat-num up">4.6%</span><span class="stat-num down">0.3%</span></span><span class="stat-text">Non-climatic factors: greening on 94,656 ha, decline on 6,260 ha</span></span> @cr-map
 
 [Land Use Change and Landslides]{.cr-title}
 Infrastructure development, particularly haphazard road and dam construction, is driving more landslides and gully formation. @cr-photo-landslidesChart
@@ -156,7 +162,7 @@ GIIS, alongside the Ministry of Industry, Tourism, Forests, and Environment, dev
 
 [Patrasi]{.cr-title}
 [Content...]{.map-step data-view="patrasi"}. @cr-map
- 
+
 [Rangeland Education and Training]{.cr-title}
 Content... @cr-photo-eduTrain
 :::
@@ -198,7 +204,7 @@ Created with ❤️ by the Global Institute for Interdisciplinary Studies (GIIS)
     document.querySelectorAll(".map-step").forEach(function (el) { io.observe(el); });
   });
 })();
- 
+
 window.addEventListener("load", function () {
   var el = document.getElementById("cr-services");
   if (!el) return;

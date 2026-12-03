@@ -1,19 +1,141 @@
 ---
-title: "Mapping Landscapes & Livelihoods"
-subtitle: "Interactive spatial stories, remote sensing research, and field insights"
-page-layout: full
-title-block-banner: "rgba(20, 24, 20, 0.78)"
-title-block-banner-color: "#ffffff"
+pagetitle: ""
 format:
-    html:
-        css: styles.css
-        mainfont: "Be Vietnam Pro"
+  html:
+    page-layout: full
+    css: styles.css
+    mainfont: "Be Vietnam Pro"
+    body-classes: landing-page
 ---
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;700&display=swap');
-</style>
+```{=html}
+<div class="slideshow column-screen" id="hero-slides">
 
-Welcome to our interactive research portal. Here we post stories from our research projects.
+  <div class="slide active">
+    <img src="images/slideshow/3d_guthichaur1.png" alt="">
+  </div>
 
-[Explore Our Stories](projects/index.qmd){.btn .btn-primary}
+  <div class="slide">
+    <img src="images/slideshow/3d_guthichaur2.png" alt="">
+  </div>
+
+  <div class="slide">
+    <img src="images/slideshow/3d_guthichaur3.png" alt="">
+  </div>
+ 
+  <!-- Dark gradient overlay -->
+  <div class="hero-shade"></div>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <h2>
+      Mapping Landscapes &amp; Livelihoods
+    </h2>
+    <p>
+      Interactive spatial stories, research,
+      and field insights.
+    </p>
+
+    <a href="projects/index.html" class="btn btn-primary hero-btn">
+      Explore Our Stories <span aria-hidden="true">→</span>
+    </a>
+
+  </div>
+
+  <!-- Slideshow controls -->
+  <button class="slide-btn slide-prev" aria-label="Previous slide">
+    &#8249;
+  </button>
+
+  <button class="slide-btn slide-next" aria-label="Next slide">
+    &#8250;
+  </button>
+
+  <div class="slide-dots"></div>
+
+</div>
+
+ <script>
+(function () {
+
+  var root = document.getElementById("hero-slides");
+  if (!root) return;
+
+  var slides = root.querySelectorAll(".slide");
+  var dotsBox = root.querySelector(".slide-dots");
+  var prevBtn = root.querySelector(".slide-prev");
+  var nextBtn = root.querySelector(".slide-next");
+
+  if (!slides.length || !dotsBox || !prevBtn || !nextBtn) return;
+
+  var i = 0;
+  var timer = null;
+  var DELAY = 2500;
+
+  // Create slide indicators
+  slides.forEach(function (_, n) {
+
+    var d = document.createElement("button");
+
+    d.className = "dot" + (n === 0 ? " active" : "");
+    d.setAttribute("aria-label", "Go to slide " + (n + 1));
+
+    d.addEventListener("click", function () {
+      show(n);
+      restart();
+    });
+
+    dotsBox.appendChild(d);
+
+  });
+
+  var dots = dotsBox.querySelectorAll(".dot");
+
+  // Display selected slide
+  function show(n) {
+
+    slides[i].classList.remove("active");
+    dots[i].classList.remove("active");
+
+    i = (n + slides.length) % slides.length;
+
+    slides[i].classList.add("active");
+    dots[i].classList.add("active");
+
+  }
+
+  // Restart automatic slideshow
+  function restart() {
+      clearInterval(timer);
+
+      timer = setInterval(function () {
+          show(i + 1);
+      }, DELAY);
+  }
+
+  // Navigation controls
+  prevBtn.addEventListener("click", function () {
+    show(i - 1);
+    restart();
+  });
+
+  nextBtn.addEventListener("click", function () {
+    show(i + 1);
+    restart();
+  });
+
+  // Pause on mouse hover
+  root.addEventListener("mouseenter", function () {
+    clearInterval(timer);
+  });
+
+  root.addEventListener("mouseleave", restart);
+
+  // Start slideshow
+  restart();
+
+})();
+</script>
+
+```
+ 

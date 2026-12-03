@@ -19,7 +19,10 @@ field_sites = gpd.read_file("data/eco_survey_sites_json.geojson")
 dolpa_mapped_muni = gpd.read_file("data/dolpa_mapped_municipalities.geojson")
 
 VIEWS = {
-    "nat":     {"lat": 28.165295,  "lon": 84.470657, "zoom": 6.5},
+    "nat":     {"lat": 28.165295,  "lon": 84.470657, "zoom": 7},
+    "ndviMax": {"lat": 28.165295,  "lon": 84.470657, "zoom": 7.5},
+    "ndviPred": {"lat": 28.165295,  "lon": 84.470657, "zoom": 7.5},
+    "ndviRes": {"lat": 28.165295,  "lon": 84.470657, "zoom": 7.5},
     "karnali": {"lat": 29.1761685,  "lon": 82.2224138, "zoom": 8},
     "field":   {"lat": 29.169920000000047, "lon": 82.51973000000004, "zoom": 9},
     "restoration":   {"lat": 29.2975564, "lon": 82.2855706, "zoom": 10},
@@ -30,11 +33,12 @@ VIEWS = {
 
 
 class ViewController(MacroElement):
-    def __init__(self, views, groups, view_layers):
+    def __init__(self, views, groups, view_layers, legends):
         super().__init__()
         self.views_json = json.dumps(views)
         self.groups = groups                      # {"provinces": group, "field": group}
         self.view_layers_json = json.dumps(view_layers)
+        self.legends_json = json.dumps(legends)
         self._template = Template("""
             {% macro script(this, kwargs) %}
             (function () {
@@ -48,6 +52,42 @@ class ViewController(MacroElement):
                     "{{ key }}": {{ g.get_name() }},
                     {% endfor %}
                 };
+                
+                var LEGENDS = {{ this.legends_json }};
+                var LEGEND_CTRLS = {}, legendOn = {};
+
+                Object.keys(LEGENDS).forEach(function (k) {
+                    var cfg = LEGENDS[k];
+                    var ctrl = L.control({position: "bottomleft"});
+                    ctrl.onAdd = function () {
+                        var div = L.DomUtil.create("div", "map-legend");
+                        var title = document.createElement("div");
+                        title.className = "map-legend-title";
+                        title.textContent = cfg.title;
+                        div.appendChild(title);
+                        cfg.items.forEach(function (it) {
+                            var row = document.createElement("div");
+                            row.className = "map-legend-row";
+                            var sw = document.createElement("span");
+                            sw.style.cssText = "display:inline-block;width:14px;height:14px;flex:none;" +
+                                            "border-radius:2px;border:1px solid rgba(0,0,0,.25);background:" + it[1];
+                            row.appendChild(sw);
+                            row.appendChild(document.createTextNode(it[0]));
+                            div.appendChild(row);
+                        });
+                        return div;
+                    };
+                    LEGEND_CTRLS[k] = ctrl;
+                });
+
+                function syncLegends() {
+                    Object.keys(LEGEND_CTRLS).forEach(function (k) {
+                        var g = GROUPS[k], c = LEGEND_CTRLS[k];
+                        var want = !!g && map.hasLayer(g);
+                        if (want && !legendOn[k]) { c.addTo(map); legendOn[k] = true; }
+                        else if (!want && legendOn[k]) { map.removeControl(c); legendOn[k] = false; }
+                    });
+                }
 
                 function applyLayers(name, addToo) {
                     var want = VIEW_LAYERS[name] || [];
@@ -59,7 +99,10 @@ class ViewController(MacroElement):
                             map.addLayer(g);
                         }
                     });
+                    syncLegends();
                 }
+                
+
 
                 window.goToView = function (name, animate) {
                     var v = VIEWS[name];
@@ -133,8 +176,7 @@ def build_field_group(name, keep=None):
 
     for _, row in sites.iterrows():
         pt = row.geometry.representative_point()
-        folium.Marker([pt.y, pt.x],
-                      icon=_label(row["pasture"], "lbl", 10, 12, 0, "#fd0000")).add_to(g)
+        folium.Marker([pt.y, pt.x], icon=_label(row["pasture"], "lbl", 10, 12, 0, "#fd0000")).add_to(g)
     return g
 
 def make_map():
@@ -143,7 +185,7 @@ def make_map():
     terrain = folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",
         attr="Esri", name="Terrain", show=True,
-        max_native_zoom=13, max_zoom=20, z_index=1,
+        max_native_zoom=9, max_zoom=20, z_index=1,
     ).add_to(m)
     satellite = folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -163,6 +205,15 @@ def make_map():
 
     with open("data/nepal_rangeland.png", "rb") as f:
         b64 = base64.b64encode(f.read()).decode()
+    
+    with open("data/mk_slope_sig_combined_ndviPred.png", "rb") as f:
+        b64_ndviPred_mk = base64.b64encode(f.read()).decode()
+    
+    with open("data/mk_slope_sig_ndviMax.png", "rb") as f:
+        b64_ndviMax_mk = base64.b64encode(f.read()).decode()
+
+    with open("data/mk_slope_sig_combined_ndviRes.png", "rb") as f:
+        b64_ndviRes_mk = base64.b64encode(f.read()).decode()
 
     rangeland_overlay = folium.raster_layers.ImageOverlay(
         image=f"data:image/png;base64,{b64}",
@@ -173,6 +224,51 @@ def make_map():
         zindex=10,
     ).add_to(m)
     
+    ndviMax_group = folium.FeatureGroup(name="Productivity Change", show=False)
+    ndviMax_overlay = folium.raster_layers.ImageOverlay(
+        image=f"data:image/png;base64,{b64_ndviMax_mk}",
+        bounds=[[26.347587283225568, 80.05785812073177], [30.47310022554447, 88.20333195948552]],
+        opacity=1,
+        name="NDVI Maximum",
+        interactive=False,
+        zindex=10,
+    ).add_to(ndviMax_group)
+
+    ndviPred_group = folium.FeatureGroup(name="Climate Driven Productivity Change", show=False)
+    ndviPred_overlay = folium.raster_layers.ImageOverlay(
+        image=f"data:image/png;base64,{b64_ndviPred_mk}",
+        bounds=[[26.347587283225568, 80.05785812073177], [30.47310022554447, 88.20333195948552]],
+        opacity=1,
+        name="NDVI Prediction",
+        interactive=False,
+        zindex=10,
+    ).add_to(ndviPred_group)
+
+    ndviRes_group = folium.FeatureGroup(name="Non-Climate Driven Productivity Change", show=False)
+    ndviRes_overlay = folium.raster_layers.ImageOverlay(
+        image=f"data:image/png;base64,{b64_ndviRes_mk}",
+        bounds=[[26.347587283225568, 80.05785812073177], [30.47310022554447, 88.20333195948552]],
+        opacity=1,
+        name="NDVI Residual",
+        interactive=False,
+        zindex=10,
+    ).add_to(ndviRes_group)
+
+    LEGENDS = {
+        "ndviMax": {
+            "title": "Productivity change",
+            "items": [["Negative", "#dc143c"], ["Positive", "#228b22"]],
+        },
+        "ndviPred": {
+            "title": "Climate-driven productivity change",
+            "items": [["Negative", "#dc143c"], ["Positive", "#228b22"]],
+        },
+        "ndviRes": {
+            "title": "Non-climate driven productivity change",
+            "items": [["Negative", "#dc143c"], ["Positive", "#228b22"]],
+        },
+    }
+
     province_group = folium.FeatureGroup(name="Province", show=False)
 
     folium.GeoJson(
@@ -205,12 +301,9 @@ def make_map():
 
 
     field_group = build_field_group("Field Survey Sites")
-    restoration_group = build_field_group("All restoration sites",
-                                         keep=["Thulo Guthichaur", "Salimkot", "Dudhe Patan", "Bhaisi Goth"])
-    thuloguthi_group = build_field_group("Thuli Guthichaur",
-                                         keep=["Thulo Guthichaur"])
-    patrasi_group = build_field_group("Patrasi",
-                                         keep=["Salimkot", "Dudhe Patan", "Bhaisi Goth"]) 
+    restoration_group = build_field_group("All restoration sites", keep=["Thulo Guthichaur", "Salimkot", "Dudhe Patan", "Bhaisi Goth"])
+    thuloguthi_group = build_field_group("Thuli Guthichaur", keep=["Thulo Guthichaur"])
+    patrasi_group = build_field_group("Patrasi", keep=["Salimkot", "Dudhe Patan", "Bhaisi Goth"]) 
     
     for _, row in provinces.iterrows():
         pt = row.geometry.representative_point()
@@ -221,7 +314,10 @@ def make_map():
     for _, row in field_sites.iterrows():
         pt = row.geometry.representative_point()
         folium.Marker([pt.y, pt.x], icon=_label(row["pasture"], "lbl lbl-site", 10, 12, 0, "#fd0000")).add_to(field_group)
-    
+
+    ndviMax_group.add_to(m)
+    ndviPred_group.add_to(m)
+    ndviRes_group.add_to(m)
     province_group.add_to(m)
     district_group.add_to(m)
     field_group.add_to(m)
@@ -230,25 +326,51 @@ def make_map():
     patrasi_group.add_to(m)
     mapped_rangeland_group.add_to(m)
 
-    GROUPS = {"provinces": province_group, "districts": district_group,
-          "field": field_group, "restoration": restoration_group, "thuloguthi": thuloguthi_group, "patrasi":patrasi_group,
-          "terrain": terrain, "satellite": satellite, "labels": labels, "rangeland":rangeland_overlay, "mapped_rangeland":mapped_rangeland_group}
+    GROUPS = {
+        "ndviMax": ndviMax_group,
+        "ndviPred": ndviPred_group,
+        "ndviRes": ndviRes_group,
+        "provinces": province_group, 
+        "districts": district_group,
+        "field": field_group, 
+        "restoration": restoration_group, 
+        "thuloguthi": thuloguthi_group, 
+        "patrasi":patrasi_group,
+        "terrain": terrain, 
+        "satellite": satellite, 
+        "labels": labels, 
+        "rangeland":rangeland_overlay, 
+        "mapped_rangeland":mapped_rangeland_group
+        }
     # which layers are visible in each view
     VIEW_LAYERS = {
         "nat":         ["terrain", "labels", "rangeland",  "provinces"],
+        "ndviMax":     ["terrain", "labels", "provinces", "ndviMax"],
+        "ndviPred":    ["terrain", "labels", "provinces", "ndviPred"],
+        "ndviRes":     ["terrain", "labels", "provinces", "ndviRes"],
         "karnali":     ["terrain", "labels", "rangeland", "provinces", "districts"],
         "field":       ["terrain", "labels", "rangeland", "provinces", "districts", "field"],
         "mapped_rangeland": ["terrain", "districts", "mapped_rangeland", "rangeland"],
-        "restoration": ["satellite", "districts", "restoration"],
+        "restoration": ["terrain", "districts", "restoration"],
         "thuloguthi": ["satellite", "districts", "thuloguthi"],
         "patrasi": ["satellite", "districts", "patrasi"]
     }
 
-    m.add_child(ViewController(VIEWS, GROUPS, VIEW_LAYERS))
+    m.add_child(ViewController(VIEWS, GROUPS, VIEW_LAYERS, LEGENDS))
     m.get_root().html.add_child(Element("""
     <style>
         .leaflet-overlay-pane { mix-blend-mode: multiply; isolation: auto; }
         .leaflet-overlay-pane svg { mix-blend-mode: normal !important; }  /* keep boundaries crisp */
+        .map-legend {
+            padding: 8px 10px;
+            font: 12px/1.4 sans-serif;
+            color: #222;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #777;
+            border-radius: 5px;
+        }
+        .map-legend-title { margin-bottom: 4px; font-weight: 700; }
+        .map-legend-row   { display: flex; align-items: center; gap: 6px; }
     </style>
     """))
     # m.add_image(image="images/rangeland_barplot.png", position=(0, 0))
